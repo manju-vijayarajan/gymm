@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gym Membership Management</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+  }
+
+  body {
+    background: url('https://images.unsplash.com/photo-1598970434795-0c54fe7c0642?auto=format&fit=crop&w=1350&q=80') no-repeat center center fixed;
+    background-size: cover;
+  }
+
+  /* Navigation Bar */
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    padding: 10px 50px;
+    z-index: 1000;
+    display: none; /* Hidden until login */
+  }
+
+  nav .logo {
+    display: flex;
+    align-items: center;
+  }
+
+  nav .logo img {
+    width: 50px;
+    margin-right: 10px;
+  }
+
+  nav .title {
+    color: black;
+    font-size: 24px;
+    font-weight: bold;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    margin-left: auto;
+  }
+
+  nav ul li {
+    margin: 0 15px;
+  }
+
+  nav ul li a {
+    text-decoration: none;
+    color: black;
+    padding: 8px 12px;
+    border-radius: 5px;
+    transition: 0.3s;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  nav ul li a:hover {
+    background-color: #ff9800;
+    color: white;
+  }
+
+  /* Login Form */
+  .login-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255, 255, 255, 0.9);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+    width: 300px;
+  }
+
+  .login-container h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #333;
+  }
+
+  .login-container input[type="text"],
+  .login-container input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    outline: none;
+    transition: 0.3s;
+  }
+
+  .login-container input[type="text"]:focus,
+  .login-container input[type="password"]:focus {
+    border-color: #ff9800;
+    box-shadow: 0 0 5px #ff9800;
+  }
+
+  .login-container button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background-color: #ff9800;
+    color: #fff;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .login-container button:hover {
+    background-color: #e68900;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  }
+
+  /* Content Sections */
+  .main-content {
+    margin-top: 80px;
+    display: none;
+  }
+
+  section {
+    padding: 60px;
+    background: rgba(255, 255, 255, 0.8);
+    margin: 20px;
+    border-radius: 15px;
+    display: none; /* Hide all sections by default */
+  }
+
+  section h2 {
+    color: #ff9800;
+    margin-bottom: 15px;
+  }
+
+  section p {
+    color: black;
+    font-size: 16px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<nav id="navbar">
+  <div class="logo">
+    <img src="https://img.icons8.com/ios-filled/50/000000/dumbbell.png" alt="Logo">
+    <span class="title">FitLife Gym</span>
+  </div>
+  <ul>
+    <li><a onclick="showSection('home')">Home</a></li>
+    <li><a onclick="showSection('programs')">Programs</a></li>
+    <li><a onclick="showSection('trainers')">Trainers</a></li>
+    <li><a onclick="showSection('membership')">Membership</a></li>
+    <li><a onclick="showSection('contact')">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- Login Form -->
+<div class="login-container" id="login-box">
+  <h2>Member Login</h2>
+  <form id="loginForm">
+    <input type="text" id="username" placeholder="Username" required>
+    <input type="password" id="password" placeholder="Password" required>
+    <button type="submit">Login</button>
+  </form>
+</div>
+
+<!-- Main Content -->
+<div class="main-content" id="main-content">
+  <section id="home">
+    <h2>Welcome to FitLife Gym!</h2>
+    <p>At FitLife Gym, we believe in transforming lives through fitness. Whether you're a beginner or a pro, we have the right program for you.</p>
+  </section>
+
+  <section id="programs">
+    <h2>Our Programs</h2>
+    <p>We offer a wide range of programs including weight training, yoga, Zumba, CrossFit, and personal training sessions tailored to your needs.</p>
+  </section>
+
+  <section id="trainers">
+    <h2>Meet Our Trainers</h2>
+    <p>Our certified trainers are here to guide you every step of the way, ensuring you reach your fitness goals safely and effectively.</p>
+  </section>
+
+  <section id="membership">
+    <h2>Membership Plans</h2>
+    <p>Choose from monthly, quarterly, or yearly membership plans. Enjoy flexible timings and access to all gym facilities.</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: support@fitlifegym.com | Phone: +91 9876543210</p>
+  </section>
+</div>
+
+<script>
+  const validUsername = "gymuser";
+  const validPassword = "fit123";
+
+  document.getElementById("loginForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+
+    if (user === validUsername && pass === validPassword) {
+      document.getElementById("login-box").style.display = "none";
+      document.getElementById("navbar").style.display = "flex";
+      document.getElementById("main-content").style.display = "block";
+      showSection("home"); // Show only home section first
+    } else {
+      alert("Invalid username or password. Try again!");
+    }
+  });
+
+  function showSection(sectionId) {
+    document.querySelectorAll(".main-content section").forEach(sec => {
+      sec.style.display = "none"; // Hide all
+    });
+    document.getElementById(sectionId).style.display = "block"; // Show selected
+  }
+</script>
+
+</body>
+</html>
